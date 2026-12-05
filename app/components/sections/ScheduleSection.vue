@@ -4,34 +4,59 @@ import Title from '~/components/ui/Title.vue'
 
 const props = defineProps({
   title: { type: String, required: true },
-  decor: { type: String, required: true },
   items: { type: Array, required: true },
+  note: { type: String, required: true },
 })
 </script>
 
 <template>
   <section id="schedule" class="schedule" aria-labelledby="schedule-title">
-    <Container wide class="schedule__container">
-      <Image
-        class="schedule__decor"
-        :src="props.decor"
-        alt=""
-        :width="512"
-        :height="418"
-        aria-hidden="true"
-      />
+    <Container wide>
+      <div class="schedule__layout">
+        <div aria-hidden="true">
+          <Image
+            class="schedule__texture schedule__texture--left"
+            src="/images/schedule/bg-texture-left.png"
+            :width="1571"
+            :height="1063"
+          />
+          <Image
+            class="schedule__texture schedule__texture--right"
+            src="/images/schedule/bg-texture-right.png"
+            :width="1571"
+            :height="1063"
+          />
+          <Image
+            class="schedule__decor schedule__decor--color"
+            src="/images/schedule/decor.svg"
+            :width="1244"
+            :height="1244"
+          />
+          <Image
+            class="schedule__decor schedule__decor--gold"
+            src="/images/schedule/decor-gold.svg"
+            :width="891"
+            :height="855"
+          />
+        </div>
 
-      <div class="schedule__content">
-        <Title id="schedule-title" tag="h2">{{ props.title }}</Title>
+        <div class="schedule__content">
+          <Title id="schedule-title" white>{{ props.title }}</Title>
 
-        <div class="schedule__list">
-          <article v-for="item in props.items" :key="`${item.date}-${item.name}`" class="schedule__item">
-            <div class="schedule__date-time">
-              <h3 class="schedule__date">{{ item.date }}</h3>
-              <p class="schedule__time">{{ item.time }}</p>
-            </div>
-            <p class="schedule__name">{{ item.name }}</p>
-          </article>
+          <div class="schedule__program">
+            <ol class="schedule__list" role="list">
+              <li v-for="item in props.items" :key="item.time" class="schedule__item">
+                <span class="schedule__time">{{ item.time }}</span>
+                <span class="schedule__name" :aria-describedby="item.unconfirmed ? 'schedule-note' : undefined">
+                  {{ item.name }}<span v-if="item.unconfirmed" aria-hidden="true">*</span>
+                </span>
+              </li>
+            </ol>
+
+            <p id="schedule-note" class="schedule__note">
+              <span aria-hidden="true">*</span> {{ props.note }}
+            </p>
+          </div>
         </div>
       </div>
     </Container>
@@ -41,145 +66,174 @@ const props = defineProps({
 <style lang="scss">
 .schedule {
   position: relative;
-  padding: 12rem 0 14rem;
-  overflow: visible;
-  background: $blue-50;
+  isolation: isolate;
   overflow: hidden;
+  background-color: $blue-700;
+  color: $white;
 
-  @media (max-width: $tablet) {
-    padding: 9rem 0 11rem;
-  }
-
-  @media (max-width: $mobile) {
-    padding: 7rem 0 5rem;
-  }
-
-  &__container {
+  &__layout {
     position: relative;
-    overflow: visible;
-    @media (max-width: $tablet) {
-      width: 100%;
-      min-width: 0;
-      max-width: 100%;
-      padding: 0 2.8rem;
-      box-sizing: border-box;
-    }
-    @media (max-width: $mobile) {
-      padding: 0 2rem;
-    }
   }
+
+  &__texture,
   &__decor {
     position: absolute;
-    z-index: 0;
-    top: -12rem;
-    right: -41.4rem;
-    display: block;
-    width: 83.5rem;
-    height: 83.5rem;
     max-width: none;
-    transform: translateY(-50%);
+    height: auto;
     pointer-events: none;
-    @media (max-width: $tablet) {
-      right: -18rem;
-      width: 64rem;
-      height: 64rem;
+    user-select: none;
+  }
+
+  &__texture {
+    z-index: 0;
+    width: 157.1rem;
+    mix-blend-mode: screen;
+
+    &--left {
+      top: 5.6rem;
+      left: calc(50% - 163.4rem);
     }
-    @media (max-width: $mobile) {
-      display: none;
+
+    &--right {
+      top: -35.2rem;
+      left: calc(50% + 15.5rem);
     }
   }
+
+  &__decor {
+    @media (max-width: $tablet) {
+      opacity: 0.55;
+    }
+
+    &--color {
+      z-index: 1;
+      top: -8.4rem;
+      left: calc(50% + 19.2rem);
+      width: 124.4rem;
+
+      @media (max-width: $tablet) {
+        top: auto;
+        bottom: -28rem;
+        left: calc(50% + 11rem);
+        width: 74rem;
+      }
+
+      @media (max-width: $mobile) {
+        bottom: -18rem;
+        left: calc(50% + 4rem);
+        width: 49rem;
+      }
+    }
+
+    &--gold {
+      z-index: 2;
+      top: 7.6rem;
+      left: calc(50% + 10.4rem);
+      width: 89.1rem;
+
+      @media (max-width: $tablet) {
+        top: auto;
+        bottom: -14rem;
+        left: calc(50% + 6rem);
+        width: 53rem;
+      }
+
+      @media (max-width: $mobile) {
+        bottom: -9rem;
+        left: calc(50% + 0.5rem);
+        width: 35rem;
+      }
+    }
+  }
+
   &__content {
     position: relative;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
+    z-index: 3;
+    display: grid;
     gap: 4.4rem;
-    @media (max-width: $mobile) {
-      gap: 3.2rem;
+    width: min(100%, 79.2rem);
+    padding: 9.6rem 0;
+
+    @media (max-width: $tablet) {
+      gap: 3.6rem;
+      padding: 7rem 0;
     }
-  }
-  &__list {
-    display: flex;
-    flex-direction: column;
-    gap: 1.6rem;
 
     @media (max-width: $mobile) {
-      gap: 3.6rem;
+      gap: 2.8rem;
+      padding: 5.6rem 0;
     }
   }
+
+  &__program,
+  &__list {
+    display: grid;
+    gap: 1.6rem;
+  }
+
+  &__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
   &__item {
-    display: flex;
+    display: grid;
+    grid-template-columns: 14rem minmax(0, 1fr);
     align-items: center;
     gap: 1.8rem;
+
     @media (max-width: $tablet) {
-      align-items: flex-start;
+      grid-template-columns: 12rem minmax(0, 1fr);
     }
+
     @media (max-width: $mobile) {
-      flex-direction: column;
-      gap: 1.2rem;
+      grid-template-columns: 1fr;
+      gap: 0.8rem;
     }
   }
-  &__date-time {
-    display: flex;
-    width: 25.2rem;
-    flex: 0 0 25.2rem;
-    align-items: center;
-    gap: 1.2rem;
-    color: $blue-700;
-    white-space: nowrap;
-    @media (max-width: $tablet) {
-      width: 22rem;
-      flex-basis: 22rem;
-      flex-wrap: wrap;
-      row-gap: 0.6rem;
-    }
-    @media (max-width: $mobile) {
-      width: auto;
-      flex: 0 0 auto;
-      flex-wrap: nowrap;
-    }
-  }
-  &__date {
-    margin: 0;
+
+  &__time {
     font-family: $jost;
     font-size: 2rem;
     font-weight: 700;
     letter-spacing: 0.072rem;
     line-height: 1;
-    text-transform: uppercase;
+    white-space: nowrap;
+
+    @media (max-width: $mobile) {
+      font-size: 1.8rem;
+    }
   }
-  &__time {
-    margin: 0;
-    font-family: $finlandica-text;
-    font-size: 1.6rem;
-    font-weight: 500;
-    line-height: 1.1;
-  }
+
   &__name {
-    display: inline-flex;
-    min-height: 5.2rem;
-    align-items: center;
-    margin: 0;
+    justify-self: start;
+    max-width: 100%;
     padding: 1.6rem 2.8rem;
     border-radius: 4rem;
-    background: $white;
+    background-color: $white;
     color: $blue-700;
     font-family: $finlandica-text;
     font-size: 2rem;
     font-weight: 600;
     line-height: 1.1;
-    @media (max-width: $tablet) {
-      min-width: 0;
-      padding: 1.4rem 2.2rem;
-      font-size: 1.8rem;
-    }
+
     @media (max-width: $mobile) {
-      width: 100%;
-      min-height: 0;
       padding: 1.4rem 2rem;
-      border-radius: 2.8rem;
+      font-size: 1.8rem;
     }
   }
 
+  &__note {
+    margin: 0;
+    font-family: $finlandica-text;
+    font-size: 1.4rem;
+    font-weight: 600;
+    line-height: 1.1;
+
+    span {
+      font-size: 1.8rem;
+    }
+  }
 }
 </style>

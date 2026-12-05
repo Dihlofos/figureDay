@@ -9,7 +9,8 @@ const props = defineProps({
   images: {
     type: Object,
     default: () => ({
-      decorRight: '/images/faq/decor.svg',
+      decorLeft: '/images/faq/decor-left.svg',
+      decorRight: '/images/faq/decor-right.svg',
       arrowDown: '/images/faq/arrow-down.svg',
       arrowUp: '/images/faq/arrow-up.svg',
     }),
@@ -30,19 +31,25 @@ function isOpen(index) {
 
 <template>
   <section id="faq" class="faq" aria-labelledby="faq-title">
-    <Image
-      class="faq__decor"
-      :src="props.images.decorRight"
-      alt=""
-      :width="256"
-      :height="256"
-      aria-hidden="true"
-    />
-
     <Container wide class="faq__container">
       <div class="faq__inner">
+        <div aria-hidden="true">
+          <Image
+            class="faq__decor faq__decor--left"
+            :src="props.images.decorLeft"
+            :width="1539"
+            :height="1539"
+          />
+          <Image
+            class="faq__decor faq__decor--right"
+            :src="props.images.decorRight"
+            :width="213"
+            :height="468"
+          />
+        </div>
+
         <div class="faq__content-wrap">
-          <Title id="faq-title" compact>{{ props.title }}</Title>
+          <Title id="faq-title" compact white>{{ props.title }}</Title>
 
           <div class="faq__accordion">
             <article
@@ -104,9 +111,8 @@ function isOpen(index) {
 .faq {
   position: relative;
   isolation: isolate;
-  padding: 0 0 12rem;
-  overflow: visible;
-  background: $blue-50;
+  overflow: hidden;
+  background: $blue-700;
   &__container {
     position: relative;
     z-index: 1;
@@ -126,16 +132,19 @@ function isOpen(index) {
     }
   }
   &__inner {
-    padding-top: 12rem;
+    position: relative;
+    padding: 9.6rem 0 12rem;
     border-top: 0.1rem solid $blue-700;
     @media (max-width: $tablet) {
-      padding-top: 9rem;
+      padding: 9rem 0 11rem;
     }
     @media (max-width: $mobile) {
-      padding-top: 7rem;
+      padding: 7rem 0 9rem;
     }
   }
   &__content-wrap {
+    position: relative;
+    z-index: 1;
     display: flex;
     flex-direction: column;
     gap: 4.4rem;
@@ -150,7 +159,7 @@ function isOpen(index) {
     padding: 0.4rem 4rem;
     border: 0.1rem solid rgba($white, 0.28);
     border-radius: 2rem;
-    background: $blue-500;
+    background: $blue-50;
     @media (max-width: $tablet) {
       padding: 0.4rem 2.8rem;
     }
@@ -175,11 +184,11 @@ function isOpen(index) {
     padding: 2.4rem 5.8rem 2.4rem 0;
     border: 0;
     background: transparent;
-    color: $white;
+    color: $blue-700;
     cursor: pointer;
     text-align: left;
     &:focus-visible {
-      outline: 0.2rem solid $white;
+      outline: 0.2rem solid $blue-700;
       outline-offset: 0.2rem;
     }
     @media (max-width: $tablet) {
@@ -226,14 +235,14 @@ function isOpen(index) {
   &__answer {
     position: relative;
     z-index: 1;
-    padding: 0 0 2.4rem;
-    color: $blue-50;
+    padding: 0 0 2rem;
+    color: $blue-900;
     font-family: $finlandica-text;
     font-size: 1.6rem;
     font-weight: 500;
     line-height: 1.3;
     margin-top: -2rem;
-    padding-right: 20rem;
+    padding-right: 27rem;
     p {
       margin: 0;
     }
@@ -256,22 +265,34 @@ function isOpen(index) {
   &__decor {
     position: absolute;
     z-index: 0;
-    right: 0;
-    bottom: 0;
-    width: 25.6rem;
-    height: 25.6rem;
     max-width: none;
+    height: auto;
     pointer-events: none;
-    @media (max-width: $mobile) {
-      width: 18rem;
-      height: 18rem;
+    user-select: none;
+
+    &--left {
+      right: calc(50% + 21.5rem);
+      bottom: -102.9rem;
+      width: 153.9rem;
+
+      @media (max-width: $tablet) {
+        right: calc(50% + 10rem);
+      }
     }
-  }
-  @media (max-width: $tablet) {
-    padding-bottom: 11rem;
-  }
-  @media (max-width: $mobile) {
-    padding-bottom: 9rem;
+
+    &--right {
+      top: 3.9rem;
+      left: calc(50% + 49.3rem);
+      width: 21.3rem;
+
+      @media (max-width: $tablet) {
+        left: calc(50% + 24rem);
+      }
+
+      @media (max-width: $mobile) {
+        left: calc(50% + 10rem);
+      }
+    }
   }
   &__icon,
     &__icon img {

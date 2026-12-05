@@ -3,6 +3,7 @@
 - For Figma/design requests, read `.docs/figma-reference.md` first. It is gitignored project-local context with Figma file keys, frame/node IDs, page sections, colors, and typography notes.
 - For repository layout and component responsibilities, read `.docs/project-structure.md`.
 - Use Figma MCP to inspect the current target frame before making design decisions; treat the reference file as an index, not as a substitute for checking the live design.
+- Never export, download, or extract project assets from Figma yourself. Use the assets the user has supplied. If an asset is missing, tell the user which layer or asset you need and ask them to export it.
 - Font files have been supplied and connected; check `.docs/figma-reference.md` before changing the typography setup.
 - Write CSS lengths and font sizes in `rem` using `1px = 0.1rem` for design values. `border-radius` may follow the source design's unit.
 - Viewport size breakpoints are an exception to the `rem` rule. Define them in `px` in `app/assets/scss/_breakpoints.scss` and reference the named SCSS variables in media queries. Reuse existing variables for matching thresholds.

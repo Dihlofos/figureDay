@@ -4,49 +4,72 @@ import Title from '~/components/ui/Title.vue'
 
 const props = defineProps({
   title: { type: String, required: true },
-  subtitle: { type: String, required: true },
+  description: { type: Array, required: true },
+  registrationLabel: { type: String, required: true },
+  note: { type: String, required: true },
   cards: { type: Array, required: true },
 })
 </script>
 
 <template>
   <section id="master-classes" class="master-classes" aria-labelledby="master-classes-title">
-    <Container wide class="master-classes__container">
-      <div class="master-classes__content">
-        <header class="master-classes__heading">
-          <Title id="master-classes-title" tag="h2" pale>{{ props.title }}</Title>
-          <p class="master-classes__subtitle">{{ props.subtitle }}</p>
-        </header>
+    <Container wide>
+      <div class="master-classes__layout">
+        <Image
+          class="master-classes__decor"
+          src="/images/mk/decor-gold.svg"
+          :width="983"
+          :height="943"
+          aria-hidden="true"
+        />
 
-        <div class="master-classes__cards">
-          <article v-for="card in props.cards" :key="card.name" class="master-classes__card">
-            <div class="master-classes__card-main">
-              <div class="master-classes__photo">
+        <div class="master-classes__content">
+          <header class="master-classes__heading">
+            <Title id="master-classes-title" white>{{ props.title }}</Title>
+            <div class="master-classes__description">
+              <p v-for="line in props.description" :key="line">{{ line }}</p>
+            </div>
+          </header>
+
+          <div class="master-classes__program">
+            <div class="master-classes__cards">
+              <article v-for="card in props.cards" :key="card.name" class="master-classes__card">
                 <Image
                   :src="card.photo"
                   :alt="card.photoAlt"
-                  :width="352"
-                  :height="352"
-                  loading="lazy"
-                  class="master-classes__photo-image"
+                  :width="700"
+                  :height="704"
+                  class="master-classes__photo"
                 />
-              </div>
+                <div class="master-classes__details">
+                  <h3
+                    class="master-classes__name"
+                    :aria-describedby="card.unconfirmed ? 'master-classes-note' : undefined"
+                  >
+                    {{ card.name }}<span v-if="card.unconfirmed" aria-hidden="true">*</span>
+                  </h3>
 
-              <div class="master-classes__details">
-                <h3 class="master-classes__name">{{ card.name }}</h3>
-
-                <div class="master-classes__info">
-                  <div class="master-classes__date">
-                    <span class="master-classes__calendar" aria-hidden="true">
-                      <Image src="/images/calendar.svg" alt="" :width="18" :height="18" />
-                    </span>
-                    <span>{{ card.date }}</span>
+                  <div class="master-classes__info">
+                    <span class="master-classes__time">{{ card.time }}</span>
+                    <a
+                      v-if="card.registrationHref"
+                      class="master-classes__registration"
+                      :href="card.registrationHref"
+                    >
+                      {{ props.registrationLabel }}
+                    </a>
+                    <button v-else class="master-classes__registration" type="button" disabled>
+                      {{ props.registrationLabel }}
+                    </button>
                   </div>
-                  <span class="master-classes__time">{{ card.time }}</span>
                 </div>
-              </div>
+              </article>
             </div>
-          </article>
+
+            <p id="master-classes-note" class="master-classes__note">
+              <span aria-hidden="true">*</span> {{ props.note }}
+            </p>
+          </div>
         </div>
       </div>
     </Container>
@@ -55,163 +78,208 @@ const props = defineProps({
 
 <style lang="scss">
 .master-classes {
-  padding: 12rem 0 14rem;
-  background: $red-500;
-  &__content {
-    display: flex;
-    flex-direction: column;
-    gap: 4.4rem;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: $red-500;
+  color: $white;
+
+  &__layout {
+    position: relative;
   }
-  &__heading {
-    display: flex;
-    flex-direction: column;
-    gap: 1.6rem;
-  }
-  &__subtitle {
-    margin: 0;
-    color: $white;
-    font-family: $finlandica-text;
-    font-size: 1.8rem;
-    font-weight: 600;
-    line-height: 1.2;
-  }
-  &__cards {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 2.4rem;
+
+  &__decor {
+    position: absolute;
+    z-index: 0;
+    top: 12rem;
+    left: calc(50% - 12.6rem);
+    width: 98.3rem;
+    max-width: none;
+    height: auto;
+    pointer-events: none;
+    user-select: none;
+
     @media (max-width: $tablet) {
-      gap: 2.4rem;
+      top: auto;
+      bottom: -8rem;
+      left: calc(50% - 8rem);
+      width: 70rem;
+    }
+
+    @media (max-width: $mobile) {
+      width: 48rem;
     }
   }
+
+  &__content {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 4.4rem;
+    padding: 9.6rem 0 12rem;
+
+    @media (max-width: $tablet) {
+      gap: 3.6rem;
+      padding: 7rem 0 8rem;
+    }
+
+    @media (max-width: $mobile) {
+      gap: 2.8rem;
+      padding: 5.6rem 0 6.4rem;
+    }
+  }
+
+  &__heading {
+    display: grid;
+    gap: 2.4rem;
+  }
+
+  &__description {
+    font-family: $finlandica-text;
+    font-size: 2rem;
+    font-weight: 500;
+    line-height: 1.2;
+
+    p {
+      margin: 0;
+    }
+
+    @media (max-width: $mobile) {
+      font-size: 1.8rem;
+    }
+  }
+
+  &__program {
+    display: grid;
+    gap: 1rem;
+  }
+
+  &__cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 38.2rem));
+    gap: 2.4rem;
+
+    @media (max-width: $tablet) {
+      grid-template-columns: minmax(0, 38.2rem);
+    }
+  }
+
   &__card {
     display: flex;
-    flex: 0 1 calc((100% - 4.8rem) / 3);
     min-width: 0;
-    max-width: 38.2rem;
     flex-direction: column;
-    align-items: stretch;
+    gap: 2rem;
     padding: 1.4rem 1.4rem 2.8rem;
     border: 0.2rem solid $blue-50;
     border-radius: 2rem;
-    @media (max-width: $tablet) {
-      width: 100%;
-      flex-basis: 100%;
-      max-width: 48rem;
-    }
+    background-color: $red-500;
+
     @media (max-width: $mobile) {
       padding: 1.2rem 1.2rem 2.4rem;
     }
   }
-  &__card-main {
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-  }
+
   &__photo {
-    position: relative;
+    display: block;
     width: 100%;
-    aspect-ratio: 1;
-    overflow: hidden;
+    height: auto;
+    aspect-ratio: 350 / 352;
     border-radius: 1.2rem;
-    background: $white;
-  }
-  &__photo-image {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    max-width: none;
+    background-color: $white;
     object-fit: cover;
-    object-position: center;
   }
+
   &__details {
-    display: flex;
-    flex-direction: column;
+    display: grid;
     gap: 1.6rem;
+    margin-top: auto;
   }
+
   &__name {
     margin: 0;
-    color: $white;
     font-family: $finlandica-text;
     font-size: 2.4rem;
     font-weight: 700;
     line-height: 1.05;
+
     @media (max-width: $mobile) {
       font-size: 2.2rem;
     }
   }
+
   &__info {
     display: flex;
-    min-height: 5.7rem;
-    align-items: flex-start;
+    flex-wrap: wrap;
+    align-items: center;
     justify-content: space-between;
     gap: 1.2rem;
     padding-top: 2rem;
     border-top: 0.1rem solid rgba($white, 0.24);
   }
-  &__date {
+
+  &__time,
+  &__registration {
     display: inline-flex;
-    min-width: 0;
-    align-items: center;
-    gap: 1.2rem;
-    color: $white;
-    font-family: $finlandica-text;
-    font-size: 1.8rem;
-    font-weight: 600;
-    line-height: 1.1;
-    white-space: nowrap;
-  }
-  &__calendar {
-    display: inline-flex;
-    width: 3.6rem;
-    height: 3.6rem;
-    flex: 0 0 3.6rem;
+    min-height: 4.8rem;
     align-items: center;
     justify-content: center;
-    border-radius: 50%;
-    background: rgba($white, 0.21);
-  }
-  &__time {
-    display: inline-flex;
-    min-height: 3.6rem;
-    flex: 0 0 auto;
-    align-items: center;
-    padding: 0 1.6rem;
     border-radius: 5rem;
-    background: rgba($white, 0.21);
-    color: $white;
     font-family: $finlandica-text;
+    white-space: nowrap;
+  }
+
+  &__time {
+    padding-inline: 2rem;
+    background-color: rgba($white, 0.21);
     font-size: 1.8rem;
     font-weight: 600;
     line-height: 1.1;
-    white-space: nowrap;
+
     @media (max-width: $mobile) {
-      padding: 0 1.2rem;
-    }
-  }
-  @media (max-width: $tablet) {
-    padding: 9rem 0 11rem;
-  }
-  &__container {
-    @media (max-width: $tablet) {
-      width: 100%;
-      min-width: 0;
-      max-width: 100%;
-      padding: 0 2.8rem;
-      box-sizing: border-box;
-    }
-    @media (max-width: $mobile) {
-      padding: 0 2rem;
-    }
-  }
-  @media (max-width: $mobile) {
-    padding: 7rem 0 9rem;
-  }
-  &__date,
-    &__time {
-    @media (max-width: $mobile) {
+      padding-inline: 1.2rem;
       font-size: 1.6rem;
+    }
+  }
+
+  &__registration {
+    padding-inline: 2.8rem;
+    border: 0;
+    background-color: $white;
+    color: $blue-700;
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.1;
+    text-decoration: none;
+    text-transform: uppercase;
+
+    &:hover:not(:disabled) {
+      background-color: $blue-50;
+    }
+
+    &:focus-visible {
+      outline: 0.2rem solid $white;
+      outline-offset: 0.3rem;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      background-color: $blue-50;
+    }
+
+    @media (max-width: $mobile) {
+      padding-inline: 1.6rem;
+    }
+  }
+
+  &__note {
+    margin: 0;
+    font-family: $finlandica-text;
+    font-size: 1.4rem;
+    font-weight: 600;
+    line-height: 1.1;
+
+    span {
+      font-size: 1.8rem;
     }
   }
 }

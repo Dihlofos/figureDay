@@ -1,96 +1,78 @@
 <script setup>
-import { ref, onMounted, onBeforeUnmount } from 'vue'
+import { onBeforeUnmount, onMounted, ref, useId } from 'vue'
 import { Swiper, SwiperSlide } from 'swiper/vue'
 import { Navigation } from 'swiper/modules'
 import 'swiper/css'
 
 const props = defineProps({
   items: { type: Array, required: true },
-  arrowLeft: { type: String, required: true },
-  arrowRight: { type: String, required: true },
   ui: { type: Object, required: true },
-  /** @type {number} Ширина экрана в px, выше которой включается Swiper-слайдер */
-  desktopBreakpoint: { type: Number, default: 1025 },
+  desktopBreakpoint: { type: Number, default: 1024 },
 })
 
-// ═══════════════════════════════════════════
-// Переключение Desktop ↔ Mobile
-// ═══════════════════════════════════════════
 const isDesktop = ref(false)
-let mql = null
+const id = useId()
+const previousId = `${id}-previous`
+const nextId = `${id}-next`
+const navigation = { prevEl: `#${previousId}`, nextEl: `#${nextId}` }
+let desktopQuery
 
-function checkBreakpoint() {
-  isDesktop.value = window.innerWidth >= props.desktopBreakpoint
+function updateLayout() {
+  isDesktop.value = desktopQuery.matches
 }
 
 onMounted(() => {
-  checkBreakpoint()
-  mql = window.matchMedia(`(min-width: ${props.desktopBreakpoint}px)`)
-  mql.addEventListener('change', checkBreakpoint)
+  desktopQuery = window.matchMedia(`(min-width: ${props.desktopBreakpoint}px)`)
+  updateLayout()
+  desktopQuery.addEventListener('change', updateLayout)
 })
 
 onBeforeUnmount(() => {
-  if (mql) mql.removeEventListener('change', checkBreakpoint)
+  desktopQuery?.removeEventListener('change', updateLayout)
 })
-
-// ═══════════════════════════════════════════
-// Навигационные стрелки (только desktop)
-// ═══════════════════════════════════════════
-const prevRef = ref(null)
-const nextRef = ref(null)
 </script>
 
 <template>
   <div class="slider">
-    <!-- ═══ Desktop: Swiper ═══ -->
-    <div v-if="isDesktop" class="slider__desktop">
-      <button
-        ref="prevRef"
-        class="slider__arrow slider__arrow--left"
-        type="button"
-        :aria-label="ui.sliderPrevious"
-      >
-        <Image :src="arrowLeft" alt="" width="57" height="57" />
-      </button>
+    <Container wide>
+      <div class="slider__header">
+        <slot name="heading" />
 
-      <div class="slider__viewport">
-        <Swiper
-          :modules="[Navigation]"
-          :slides-per-view="3"
-          :space-between="24"
-          :slides-per-group="1"
-          :allow-touch-move="true"
-          :navigation="{ prevEl: prevRef, nextEl: nextRef }"
-          :watch-overflow="true"
-          :resistance-ratio="0"
-        >
-          <SwiperSlide
-            v-for="(item, index) in items"
-            :key="index"
-            class="slider__slide"
-          >
-            <slot name="slide" :item="item" :index="index" />
-          </SwiperSlide>
-        </Swiper>
+        <div v-if="isDesktop" class="slider__controls">
+          <button
+            :id="previousId"
+            class="slider__arrow swiper-button-prev"
+            type="button"
+            :aria-label="props.ui.sliderPrevious"
+          ></button>
+          <button
+            :id="nextId"
+            class="slider__arrow swiper-button-next"
+            type="button"
+            :aria-label="props.ui.sliderNext"
+          ></button>
+        </div>
       </div>
+    </Container>
 
-      <button
-        ref="nextRef"
-        class="slider__arrow slider__arrow--right"
-        type="button"
-        :aria-label="ui.sliderNext"
+    <Container v-if="isDesktop" wide>
+      <Swiper
+        class="slider__swiper"
+        :modules="[Navigation]"
+        :slides-per-view="2"
+        :space-between="16"
+        :navigation="navigation"
+        :watch-overflow="true"
+        :resistance-ratio="0"
       >
-        <Image :src="arrowRight" alt="" width="57" height="57" />
-      </button>
-    </div>
+        <SwiperSlide v-for="(item, index) in props.items" :key="index">
+          <slot name="slide" :item="item" :index="index" />
+        </SwiperSlide>
+      </Swiper>
+    </Container>
 
-    <!-- ═══ Tablet / Mobile: нативный CSS-скролл ═══ -->
-    <div v-else class="slider__native">
-      <div
-        v-for="(item, index) in items"
-        :key="index"
-        class="slider__native-slide"
-      >
+    <div v-else class="slider__native" tabindex="0">
+      <div v-for="(item, index) in props.items" :key="index" class="slider__native-slide">
         <slot name="slide" :item="item" :index="index" />
       </div>
     </div>
@@ -98,81 +80,112 @@ const nextRef = ref(null)
 </template>
 
 <style lang="scss">
-// ═══════════════════════════════════════════
-// Общие стили
-// ═══════════════════════════════════════════
 .slider {
-  --slider-slide-width: 37rem;
-  // ═══ Desktop: Swiper ═══
-  &__desktop {
+  --slider-gutter: max(3rem, calc((100% - 120rem) / 2));
+
+  @media (max-width: $laptop) {
+    --slider-gutter: max(4.5rem, calc((100% - 120rem) / 2));
+  }
+
+  @media (max-width: $tablet) {
+    --slider-gutter: 2.4rem;
+  }
+
+  @media (max-width: $mobile) {
+    --slider-gutter: 2rem;
+  }
+
+  &__header {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6.3rem;
-  }
-  &__viewport {
-    overflow: hidden;
-    .swiper {
-      overflow: visible;
-    }
-    .swiper-wrapper {
-      display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.2rem;
+    margin-bottom: 2.7rem;
+
+    @media (max-width: $mobile) {
+      margin-bottom: 2rem;
     }
   }
-  &__slide {
-    // Ширина управляется через slidesPerView, не переопределяем
-  }
-  // ═══ Стрелки ═══
-  &__arrow {
+
+  &__controls {
+    display: flex;
     flex-shrink: 0;
-    width: 5.7rem;
-    height: 5.7rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: none;
-    border: none;
-    cursor: pointer;
+    gap: 1.2rem;
+    padding-bottom: 1rem;
+  }
+
+  &__arrow {
+    display: grid;
+    width: 3.8rem;
+    height: 3.8rem;
+    place-items: center;
     padding: 0;
-    transition: opacity 0.2s;
-    z-index: 5;
-    &:hover {
+    border: 0;
+    border-radius: 50%;
+    background-color: $blue-500;
+    color: $white;
+    cursor: pointer;
+    transition: opacity 150ms ease;
+
+    &:hover:not(:disabled) {
       opacity: 0.8;
     }
-    &--disabled,
-    &.swiper-button-disabled {
-      opacity: 0.3;
-      pointer-events: none;
+
+    &:focus-visible {
+      outline: 0.2rem solid $white;
+      outline-offset: 0.3rem;
+    }
+
+    &:disabled {
+      cursor: default;
+      opacity: 0.55;
     }
   }
-  // ═══ Tablet / Mobile: нативный скролл ═══
+
+  &__arrow > .swiper-navigation-icon {
+    width: 1rem;
+    height: 1.8rem;
+  }
+
+  &__arrow.swiper-button-prev > .swiper-navigation-icon {
+    transform: scaleX(-1);
+  }
+
+  &__swiper.swiper {
+    overflow: visible;
+  }
+
   &__native {
     display: flex;
+    gap: 1.6rem;
     overflow-x: auto;
-    scroll-behavior: smooth;
-    gap: 1.2rem;
-    padding: 0 var(--container-padding, 2rem);
-    margin: 0 calc(-1 * var(--container-padding, 2rem));
-    -webkit-overflow-scrolling: touch;
-    @media (max-width: $tablet) {
-      --slider-slide-width: 30rem;
-    }
-    @media (max-width: $mobile) {
-      --slider-slide-width: 28rem;
-    }
-    // Скрываем скроллбар
+    overscroll-behavior-x: contain;
     scrollbar-width: none;
+
     &::-webkit-scrollbar {
       display: none;
     }
   }
+
   &__native-slide {
+    width: min(59.2rem, calc(100% - var(--slider-gutter) - 3.2rem));
     flex-shrink: 0;
-    scroll-snap-align: start;
-    width: var(--slider-slide-width);
+
+    &:first-child {
+      margin-inline-start: var(--slider-gutter);
+    }
+
+    &:last-child {
+      margin-inline-end: var(--slider-gutter);
+    }
+
+    @media (max-width: $tablet) {
+      width: min(48rem, calc(100% - var(--slider-gutter) - 3.2rem));
+    }
+
+    @media (max-width: $mobile) {
+      width: min(34rem, calc(100% - var(--slider-gutter) - 3.2rem));
+    }
   }
 }
-// ═══════════════════════════════════════════
-// Адаптив через CSS (без JS)
-// ═══════════════════════════════════════════
 </style>

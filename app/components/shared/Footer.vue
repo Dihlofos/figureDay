@@ -16,6 +16,15 @@ defineProps({
             <a class="footer__contact-email" :href="`mailto:${contact.email}`">{{ contact.email }}</a>
           </div>
 
+          <div class="footer__accreditation">
+            <p class="footer__accreditation-intro">{{ footerData.accreditation.intro }}</p>
+            <ul class="footer__accreditation-list">
+              <li v-for="requirement in footerData.accreditation.requirements" :key="requirement">
+                {{ requirement }}
+              </li>
+            </ul>
+          </div>
+
           <nav class="footer__socials" aria-label="Социальные сети">
             <a
               v-for="social in footerData.socials"
@@ -26,7 +35,7 @@ defineProps({
               target="_blank"
               rel="noopener noreferrer"
             >
-              <Image :src="social.icon" :alt="social.label" :width="38" :height="38" />
+              <Image :src="social.icon" :width="32" :height="32" />
             </a>
           </nav>
         </div>
@@ -59,8 +68,16 @@ defineProps({
 
 <style lang="scss">
 .footer {
-  padding: 12rem 0;
-  background: $blue-700;
+  padding: 12rem 0 8rem;
+  background: $blue-900;
+
+  @media (max-width: $tablet) {
+    padding: 9rem 0 8rem;
+  }
+
+  @media (max-width: $mobile) {
+    padding: 7rem 0 6.4rem;
+  }
   &__container {
     @media (max-width: $laptop) {
       width: 100%;
@@ -78,7 +95,8 @@ defineProps({
   }
   &__layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 55.6rem;
+    grid-template-columns: minmax(0, 58.8rem) minmax(0, 48.6rem);
+    justify-content: space-between;
     gap: 4.8rem;
     @media (max-width: $tablet) {
       grid-template-columns: minmax(0, 1fr);
@@ -92,7 +110,7 @@ defineProps({
     display: grid;
     grid-template-columns: max-content minmax(0, 1fr);
     align-content: start;
-    column-gap: 2.7rem;
+    column-gap: 2.8rem;
     row-gap: 2.8rem;
     @media (max-width: $tablet) {
       gap: 2.4rem;
@@ -114,22 +132,22 @@ defineProps({
     font-family: $golos-text;
     font-size: 1.4rem;
     font-weight: 500;
-    line-height: 1.3;
+    line-height: 1.3rem;
   }
   &__documents-title {
-    margin: 0 0 1.2rem;
+    margin: 0 0 1rem;
     color: $blue-50;
     font-family: $finlandica-text;
     font-size: 1.4rem;
     font-weight: 500;
-    line-height: 1.3;
+    line-height: 1.3rem;
   }
   &__contact-email {
     color: $white;
     font-family: $finlandica-text;
     font-size: 2.8rem;
     font-weight: 600;
-    line-height: 1.08;
+    line-height: 3rem;
     text-decoration: none;
     white-space: nowrap;
     &:hover {
@@ -143,22 +161,42 @@ defineProps({
       font-size: 2.4rem;
     }
   }
+  &__accreditation {
+    display: grid;
+    grid-column: 1 / -1;
+    gap: 1rem;
+    color: $blue-50;
+    font-family: $finlandica-text;
+    font-size: 1.6rem;
+  }
+  &__accreditation-intro {
+    margin: 0;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  &__accreditation-list {
+    margin: 0;
+    padding-inline-start: 2.4rem;
+    font-weight: 500;
+    line-height: 1.3;
+    list-style: disc;
+  }
   &__socials {
     display: flex;
     grid-column: 1 / -1;
+    width: min(100%, 26rem);
     align-items: center;
-    gap: 2.6rem;
-    margin-top: 2.8rem;
+    justify-content: space-between;
+    margin-top: 1.2rem;
     @media (max-width: $mobile) {
-      gap: 2rem;
       margin-top: 0.4rem;
     }
   }
   &__social-link {
     display: inline-flex;
-    width: 3.8rem;
-    height: 3.8rem;
-    flex: 0 0 3.8rem;
+    width: 3.2rem;
+    height: 3.2rem;
+    flex: 0 0 3.2rem;
     border-radius: 50%;
     &:hover {
       opacity: 0.8;
@@ -212,7 +250,7 @@ defineProps({
     flex: 1 1 auto;
     color: $white;
     font-family: $finlandica-text;
-    font-size: 1.6rem;
+    font-size: 1.4rem;
     font-weight: 600;
     line-height: 1.2;
   }
@@ -222,16 +260,10 @@ defineProps({
     height: 1.4rem;
     flex: 0 0 1.2rem;
   }
-  @media (max-width: $tablet) {
-    padding: 9rem 0;
-  }
   &__documents {
     @media (max-width: $tablet) {
       max-width: 65rem;
     }
-  }
-  @media (max-width: $mobile) {
-    padding: 7rem 0;
   }
 }
 </style>
