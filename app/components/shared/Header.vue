@@ -3,6 +3,7 @@ defineProps({
   navigation: { type: Object, required: true },
   ui: { type: Object, required: true },
 })
+
 const scrolled = ref(false)
 
 function onScroll() {
@@ -74,6 +75,9 @@ onUnmounted(() => {
   &__logo {
     display: block;
     flex-shrink: 0;
+    padding: 0.6rem 1.2rem;
+    border-radius: 1.2rem;
+    background: $blue-700;
     @media (max-width: $tablet) {
       display: none;
     }
