@@ -1,0 +1,30 @@
+<script setup>
+import { computed } from 'vue'
+import { useLocaleData } from '~/composables/useLocale'
+
+const localeData = useLocaleData()
+const heroData = computed(() => localeData.value.pages.index.hero)
+const aboutEventData = computed(() => localeData.value.pages.index.aboutEvent)
+const masterClassesData = computed(() => localeData.value.pages.index.masterClasses)
+const massTrainingData = computed(() => localeData.value.pages.index.massTraining)
+const scheduleData = computed(() => localeData.value.pages.index.schedule)
+const mapData = computed(() => localeData.value.pages.index.map)
+const organizersData = computed(() => localeData.value.pages.index.organizers)
+const faqData = computed(() => localeData.value.pages.index.faq)
+
+useHead({
+  title: computed(() => heroData.value.title),
+})
+</script>
+<template>
+  <main>
+    <HeroSection v-bind="heroData" />
+    <AboutSection v-bind="aboutEventData" />
+    <MapSection v-bind="mapData" />
+    <MasterClassesSection v-bind="masterClassesData" />
+    <MassTrainingSection v-bind="massTrainingData" />
+    <ScheduleSection v-bind="scheduleData" />
+    <OrganizersSection v-bind="organizersData" />
+    <FaqSection v-bind="faqData" />
+  </main>
+</template>
