@@ -219,8 +219,8 @@ const props = defineProps({
     line-height: 1.1;
 
     @media (max-width: $mobile) {
-      padding: 1.4rem 2rem;
-      font-size: 1.8rem;
+      padding: 1rem 1.8rem;
+      font-size: 1.6rem;
     }
   }
 

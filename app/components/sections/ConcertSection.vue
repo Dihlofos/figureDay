@@ -88,7 +88,7 @@ const props = defineProps({
       }
 
       @media (max-width: $mobile) {
-        right: calc(50% + 10rem);
+        right: calc(50% + 8rem);
       }
     }
 
@@ -101,7 +101,7 @@ const props = defineProps({
       }
 
       @media (max-width: $mobile) {
-        left: calc(50% + 10rem);
+        left: calc(50% + 8rem);
       }
     }
   }

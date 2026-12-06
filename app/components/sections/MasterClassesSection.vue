@@ -160,7 +160,12 @@ const props = defineProps({
     gap: 2.4rem;
 
     @media (max-width: $tablet) {
-      grid-template-columns: minmax(0, 38.2rem);
+      gap: 1.6rem;
+    }
+
+    @media (max-width: $mobile) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2.4rem;
     }
   }
 
@@ -235,8 +240,11 @@ const props = defineProps({
     font-weight: 600;
     line-height: 1.1;
 
-    @media (max-width: $mobile) {
+    @media (max-width: $tablet) {
       padding-inline: 1.2rem;
+    }
+
+    @media (max-width: $mobile) {
       font-size: 1.6rem;
     }
   }
@@ -266,7 +274,7 @@ const props = defineProps({
       background-color: $blue-50;
     }
 
-    @media (max-width: $mobile) {
+    @media (max-width: $tablet) {
       padding-inline: 1.6rem;
     }
   }

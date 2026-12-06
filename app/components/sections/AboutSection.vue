@@ -20,8 +20,14 @@ const props = defineProps({
             :height="1333"
           />
           <Image
-            class="about__decor"
+            class="about__decor about__decor--desktop"
             src="/images/about/decor.png"
+            :width="994"
+            :height="923"
+          />
+          <Image
+            class="about__decor about__decor--mobile"
+            src="/images/about/decor-mobile.svg"
             :width="994"
             :height="923"
           />
@@ -99,6 +105,20 @@ const props = defineProps({
     }
   }
 
+  &__decor--desktop {
+    @media (max-width: $mobile) {
+      display: none;
+    }
+  }
+
+  &__decor--mobile {
+    display: none;
+
+    @media (max-width: $mobile) {
+      display: block;
+    }
+  }
+
   &__content {
     position: relative;
     z-index: 2;
@@ -115,7 +135,8 @@ const props = defineProps({
     }
 
     @media (max-width: $mobile) {
-      padding: 5.6rem 0 6.4rem;
+      padding: 5.6rem 0 4.4rem;
+      gap: 5rem;
     }
   }
 

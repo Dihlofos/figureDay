@@ -3,12 +3,13 @@ import Image from '~/components/ui/Image.vue'
 
 const props = defineProps({
   items: { type: Array, required: true },
+  compact: { type: Boolean, default: false },
   label: { type: String, default: 'Логотипы организаторов' },
 })
 </script>
 
 <template>
-  <ul class="logos" :aria-label="props.label">
+  <ul class="logos" :class="{ 'logos--compact': props.compact }" :aria-label="props.label">
     <li v-for="logo in props.items" :key="logo.src" class="logos__item">
       <a
         class="logos__link"
@@ -53,6 +54,10 @@ const props = defineProps({
     max-width: 100%;
     height: auto;
     object-fit: contain;
+
+    .logos--compact & {
+      max-height: 2.8rem;
+    }
   }
   &__link {
     display: inline-flex;
@@ -67,6 +72,21 @@ const props = defineProps({
     justify-content: flex-start;
     flex-wrap: wrap;
     gap: 1.4rem 2.4rem;
+  }
+}
+
+.logos--compact {
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+  gap: 1rem;
+}
+
+.logos--compact .logos__link {
+  display: block;
+  min-width: 0;
+
+  &:focus-visible {
+    outline-color: $white;
   }
 }
 </style>

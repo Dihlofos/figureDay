@@ -60,6 +60,10 @@ const props = defineProps({
         </div>
 
         <div class="hero__content">
+          <div class="hero__mobile-logos">
+            <Logos :items="props.logos" compact />
+          </div>
+
           <span class="hero__age-rating">{{ props.ageRating }}</span>
           <h1 id="hero-title" class="hero__title">{{ props.title }}</h1>
 
@@ -82,7 +86,7 @@ const props = defineProps({
           </div>
 
           <div class="hero__partners">
-            <Logos :items="props.logos" />
+            <Logos class="hero__desktop-logos" :items="props.logos" />
             <a class="hero__portal" :href="props.portal.href" target="_blank" rel="noopener">
               {{ props.portal.label }}
             </a>
@@ -144,7 +148,7 @@ const props = defineProps({
     }
 
     @media (max-width: $mobile) {
-      width: 9rem;
+      display: none;
     }
   }
 
@@ -160,7 +164,7 @@ const props = defineProps({
     }
 
     @media (max-width: $mobile) {
-      left: -13rem;
+      left: -2rem;
       width: 22rem;
     }
   }
@@ -195,6 +199,10 @@ const props = defineProps({
     min-height: auto;
     padding: 9.6rem 0 12rem;
   }
+
+  @media (max-width: $mobile) {
+    padding: 7.6rem 0 12rem;
+  }
 }
 
 .hero__age-rating {
@@ -208,6 +216,30 @@ const props = defineProps({
   @media (max-width: $tablet) {
     top: 6.4rem;
     font-size: 1.8rem;
+  }
+
+  @media (max-width: $mobile) {
+    position: static;
+  }
+}
+
+.hero__mobile-logos {
+  display: none;
+
+  @media (max-width: $tablet) {
+    position: absolute;
+    top: 1.2rem;
+    right: 4.6rem;
+    left: 0;
+    display: flex;
+    align-items: center;
+    min-height: 3rem;
+  }
+}
+
+.hero__partners > .hero__desktop-logos {
+  @media (max-width: $tablet) {
+    display: none;
   }
 }
 
@@ -319,9 +351,11 @@ const props = defineProps({
   width: min(79.5rem, 100%);
   margin-top: 3.4rem;
 
+  @media (max-width: $tablet) {
+    justify-content: flex-start;
+  }
+
   @media (max-width: $mobile) {
-    align-items: flex-start;
-    flex-direction: column;
     margin-top: 2.8rem;
   }
 }

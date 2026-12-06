@@ -1,9 +1,9 @@
 export default {
   site: {
-    title: 'Мастер-классы от известных фигуристов в Лужниках',
-    description: 'Бесплатные мастер-классы по фигурному катанию в Лужниках. С 5 декабря 2026 по 28 февраля 2027.',
+    title: 'День фигурного катания в Лужниках | 16 января 2027',
+    description: 'Массовая тренировка с Ягудиным, Медведевой, Щербаковой и Гуменником. Мастер-классы Тутберидзе и Арутюняна. Бесплатно. Программа и регистрация — на сайте. ',
     keywords: [],
-    url: 'https://figureskating.sport.mos.ru',
+    url: 'https://figureskatingday.sport.mos.ru',
     ogImage: '/images/favicons/favicon.svg',
   },
   navigation: {
