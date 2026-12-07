@@ -1,12 +1,14 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { computed, ref, onMounted } from 'vue'
 
-defineProps({
+const props = defineProps({
   ui: { type: Object, required: true },
 })
 const STORAGE_KEY = 'cookie-modal-shown'
+const POLICY_LINK_TEXT = 'условиями обработки cookie-файлов'
 
 const isVisible = ref(false)
+const messageParts = computed(() => props.ui.cookieMessage.split(POLICY_LINK_TEXT))
 
 onMounted(() => {
   if (!localStorage.getItem(STORAGE_KEY)) {
@@ -22,15 +24,14 @@ function accept() {
 
 <template>
   <div v-show="isVisible" class="cookie-modal">
-    <div class="cookie-modal__text">
-      <p>
-        {{ ui.cookieMessage.split('условиями обработки cookie-файлов')[0] }}
-        <a class="cookie-modal__link" href="/docs/policy.pdf" target="_blank" rel="noopener noreferrer">условиями обработки cookie-файлов</a>
-        {{ ui.cookieMessage.split('условиями обработки cookie-файлов')[1] }}
-      </p>
-    </div>
+    <p class="cookie-modal__text">{{ messageParts[0] }}<a
+      class="cookie-modal__link"
+      href="/docs/policy.pdf"
+      target="_blank"
+      rel="noopener noreferrer"
+    >{{ POLICY_LINK_TEXT }}</a>{{ messageParts[1] }}</p>
 
-    <button class="cookie-modal__close" @click="accept">
+    <button class="cookie-modal__close" type="button" @click="accept">
       {{ ui.cookieAccept }}
     </button>
   </div>
@@ -38,69 +39,79 @@ function accept() {
 
 <style lang="scss" scoped>
 .cookie-modal {
+  --cookie-modal-gutter: max(3rem, calc((100% - 120rem) / 2));
+
   position: fixed;
-  bottom: 2rem;
-  left: 50%;
-  transform: translateX(-50%);
+  right: var(--cookie-modal-gutter);
+  bottom: 3.9rem;
   z-index: 1000;
   display: flex;
   align-items: flex-start;
-  gap: 1.6rem;
-  background-color: $white;
-  color: $black;
+  gap: 1.2rem;
+  width: min(48.6rem, calc(100% - 2 * var(--cookie-modal-gutter)));
   padding: 1.6rem 2rem;
-  max-width: 48.6rem;
+  background-color: $white;
   border-radius: 1rem;
+  box-shadow: 0 0.4rem 0.4rem rgba($black, 0.16);
+
+  @media (max-width: $laptop) {
+    --cookie-modal-gutter: 4.5rem;
+  }
+
   @media (max-width: $tablet) {
-    max-width: 90%;
-    right: auto;
-    left: 50%;
-    transform: translateX(-50%);
+    --cookie-modal-gutter: 2.4rem;
   }
+
   @media (max-width: $mobile) {
-    left: 1rem;
-    right: 1rem;
-    max-width: unset;
-    transform: none;
+    --cookie-modal-gutter: 2rem;
+    bottom: 2rem;
   }
+
   &__close {
-    flex-grow: 0;
-    flex-shrink: 0;
+    flex: none;
     display: flex;
     justify-content: center;
     align-items: center;
-    background: $blue-700;
-    font-family: $finlandica-text;
-    font-size: 1.6rem;
-    font-weight: 600;
-    color: $white;
-    border-radius: 3rem;
-    padding: 0.6rem 1.6rem;
+    min-width: 5.2rem;
+    min-height: 3.2rem;
+    padding: 0 1.6rem;
     border: none;
+    border-radius: 3rem;
+    background-color: $blue-300;
+    color: $white;
+    font-family: $finlandica-text;
+    font-size: 1.4rem;
+    font-weight: 600;
+    line-height: 1.1;
     cursor: pointer;
+
     @media (max-width: $mobile) {
-      padding: 2rem;
+      min-height: 4.4rem;
     }
   }
+
   &__text {
-    color: $black;
-    max-width: 37.4rem;
-    p {
-      color: $black;
-      font-family: $finlandica-text;
-      font-size: 1rem;
-      font-style: normal;
-      font-weight: 400;
-      line-height: 1.3;
-      margin: 0;
-      @media (max-width: $mobile) {
-        font-size: 1.4rem;
-        line-height: 1.1;
-      }
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    color: #394052;
+    font-family: $finlandica-text;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.27;
+    overflow-wrap: break-word;
+
+    @media (max-width: $mobile) {
+      font-size: 1.4rem;
     }
   }
+
   &__link {
     color: inherit;
+    text-decoration: none;
+  }
+
+  &__link:is(:hover, :focus-visible) {
     text-decoration: underline;
   }
 }
