@@ -8,6 +8,7 @@
 - Write CSS lengths and font sizes in `rem` using `1px = 0.1rem` for design values. `border-radius` may follow the source design's unit.
 - Viewport size breakpoints are an exception to the `rem` rule. Define them in `px` in `app/assets/scss/_breakpoints.scss` and reference the named SCSS variables in media queries. Reuse existing variables for matching thresholds.
 - When adjusting a component's layout, keep its styles inside that component where possible. Avoid overriding child component styles from a parent; do so only when it is absolutely necessary.
+- Use normal document flow for simple blocks that follow one another and Flexbox when they need alignment or spacing. Reserve CSS Grid for complex two-dimensional layouts.
 - Name page-section components whose root element is `<section>` with the `*Section.vue` suffix (for example, `AboutSection.vue`).
 - For horizontal carousels, make the scroll track full-bleed to the viewport edge; put horizontal padding on the heading and slides, not the outer container. Hide the native scrollbar while keeping native touch scrolling.
 - Always render project images through the `<Image />` component; do not use raw `<img>` tags in feature/component templates.

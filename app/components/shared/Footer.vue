@@ -11,9 +11,11 @@ defineProps({
     <Container wide class="footer__container">
       <div class="footer__layout">
         <div class="footer__contacts">
-          <div v-for="contact in footerData.contacts" :key="contact.email" class="footer__contact">
-            <span class="footer__contact-label">{{ contact.label }}</span>
-            <a class="footer__contact-email" :href="`mailto:${contact.email}`">{{ contact.email }}</a>
+          <div class="footer__addresses">
+            <div v-for="contact in footerData.contacts" :key="contact.email" class="footer__contact">
+              <span class="footer__contact-label">{{ contact.label }}</span>
+              <a class="footer__contact-email" :href="`mailto:${contact.email}`">{{ contact.email }}</a>
+            </div>
           </div>
 
           <div class="footer__accreditation">
@@ -78,7 +80,7 @@ defineProps({
   @media (max-width: $mobile) {
     padding: 7rem 0 6.4rem;
   }
-  &__container {
+  &__container.container {
     @media (max-width: $laptop) {
       width: 100%;
       min-width: 0;
@@ -94,12 +96,11 @@ defineProps({
     }
   }
   &__layout {
-    display: grid;
-    grid-template-columns: minmax(0, 58.8rem) minmax(0, 48.6rem);
+    display: flex;
     justify-content: space-between;
     gap: 4.8rem;
     @media (max-width: $tablet) {
-      grid-template-columns: minmax(0, 1fr);
+      flex-direction: column;
       gap: 5rem;
     }
     @media (max-width: $mobile) {
@@ -107,17 +108,24 @@ defineProps({
     }
   }
   &__contacts {
-    display: grid;
-    grid-template-columns: max-content minmax(0, 1fr);
-    align-content: start;
-    column-gap: 2.8rem;
-    row-gap: 2.8rem;
+    display: flex;
+    width: 58.8rem;
+    min-width: 0;
+    flex-direction: column;
+    gap: 2.8rem;
     @media (max-width: $tablet) {
+      width: 100%;
       gap: 2.4rem;
     }
     @media (max-width: $mobile) {
-      grid-template-columns: minmax(0, 1fr);
-      row-gap: 2.8rem;
+      gap: 2.8rem;
+    }
+  }
+  &__addresses {
+    display: flex;
+    gap: inherit;
+    @media (max-width: $mobile) {
+      flex-direction: column;
     }
   }
   &__contact {
@@ -162,15 +170,13 @@ defineProps({
     }
   }
   &__accreditation {
-    display: grid;
-    grid-column: 1 / -1;
-    gap: 1rem;
     color: $blue-50;
     font-family: $finlandica-text;
     font-size: 1.6rem;
+    overflow-wrap: break-word;
   }
   &__accreditation-intro {
-    margin: 0;
+    margin: 0 0 1rem;
     font-weight: 600;
     line-height: 1.2;
   }
@@ -183,8 +189,8 @@ defineProps({
   }
   &__socials {
     display: flex;
-    grid-column: 1 / -1;
-    width: min(100%, 26rem);
+    width: 100%;
+    max-width: 26rem;
     align-items: center;
     justify-content: space-between;
     margin-top: 1.2rem;
@@ -261,7 +267,10 @@ defineProps({
     flex: 0 0 1.2rem;
   }
   &__documents {
+    width: 48.6rem;
+    min-width: 0;
     @media (max-width: $tablet) {
+      width: 100%;
       max-width: 65rem;
     }
   }
