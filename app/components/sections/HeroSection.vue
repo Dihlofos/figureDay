@@ -1,5 +1,5 @@
 <script setup>
-import Image from '~/components/ui/Image.vue'
+import HeroBackdrop from '~/components/shared/HeroBackdrop.vue'
 import Logos from '~/components/shared/Logos.vue'
 
 const props = defineProps({
@@ -16,81 +16,40 @@ const props = defineProps({
 
 <template>
   <section id="hero" class="hero" aria-labelledby="hero-title">
-    <div aria-hidden="true">
-      <Image
-        class="hero__decor hero__decor--corner"
-        src="/images/hero/right-top-decor.svg"
-        :width="189"
-        :height="189"
-        loading="eager"
-      />
-    </div>
+    <HeroBackdrop />
 
     <Container wide>
-      <div class="hero__layout">
-        <div aria-hidden="true">
-          <Image
-            class="hero__texture hero__texture--left"
-            src="/images/hero/bg-texture-left.png"
-            :width="1527"
-            :height="662"
-            loading="eager"
-          />
-          <Image
-            class="hero__texture hero__texture--right"
-            src="/images/hero/bg-texture-right.png"
-            :width="1523"
-            :height="662"
-            loading="eager"
-          />
-          <Image
-            class="hero__decor hero__decor--left"
-            src="/images/hero/left-bottom-decor.svg"
-            :width="414"
-            :height="276"
-            loading="eager"
-          />
-          <Image
-            class="hero__decor hero__decor--right"
-            src="/images/hero/main-decor.svg"
-            :width="1046"
-            :height="1046"
-            loading="eager"
-          />
+      <div class="hero__content">
+        <div class="hero__mobile-logos">
+          <Logos :items="props.logos" compact />
         </div>
 
-        <div class="hero__content">
-          <div class="hero__mobile-logos">
-            <Logos :items="props.logos" compact />
-          </div>
+        <span class="hero__age-rating">{{ props.ageRating }}</span>
+        <h1 id="hero-title" class="hero__title">{{ props.title }}</h1>
 
-          <span class="hero__age-rating">{{ props.ageRating }}</span>
-          <h1 id="hero-title" class="hero__title">{{ props.title }}</h1>
+        <ul class="hero__details">
+          <li>{{ props.date }}</li>
+          <li>{{ props.venue }}</li>
+          <li>{{ props.admission }}</li>
+        </ul>
 
-          <ul class="hero__details">
-            <li>{{ props.date }}</li>
-            <li>{{ props.venue }}</li>
-            <li>{{ props.admission }}</li>
-          </ul>
+        <div class="hero__actions">
+          <a
+            v-for="action in props.registrationLinks"
+            :key="action.href"
+            v-anchor
+            class="hero__action"
+            :href="action.href"
+          >
+            {{ action.label }}
+          </a>
+        </div>
 
-          <div class="hero__actions">
-            <a
-              v-for="action in props.registrationLinks"
-              :key="action.href"
-              v-anchor
-              class="hero__action"
-              :href="action.href"
-            >
-              {{ action.label }}
-            </a>
-          </div>
-
-          <div class="hero__partners">
-            <Logos class="hero__desktop-logos" :items="props.logos" />
-            <a class="hero__portal" :href="props.portal.href" target="_blank" rel="noopener">
-              {{ props.portal.label }}
-            </a>
-          </div>
+        <div class="hero__partners">
+          <Logos class="hero__desktop-logos" :items="props.logos" />
+          <a class="hero__portal" :href="props.portal.href" target="_blank" rel="noopener">
+            {{ props.portal.label }}
+          </a>
         </div>
       </div>
     </Container>
@@ -104,89 +63,6 @@ const props = defineProps({
   overflow: hidden;
   background-color: $blue-700;
   color: $white;
-}
-
-.hero__layout {
-  position: relative;
-}
-
-.hero__texture,
-.hero__decor {
-  position: absolute;
-  max-width: none;
-  pointer-events: none;
-  user-select: none;
-}
-
-.hero__texture {
-  z-index: 0;
-  top: 0;
-  width: auto;
-  height: 100%;
-  mix-blend-mode: screen;
-
-  &--left {
-    right: calc(50% - 6.7rem);
-  }
-
-  &--right {
-    left: calc(50% + 6.7rem);
-  }
-}
-
-.hero__decor {
-  z-index: 1;
-  height: auto;
-
-  &--corner {
-    top: 0;
-    right: 0;
-    width: 18.9rem;
-
-    @media (max-width: $tablet) {
-      width: 12rem;
-    }
-
-    @media (max-width: $mobile) {
-      display: none;
-    }
-  }
-
-  &--left {
-    bottom: -8.6rem;
-    left: -20.6rem;
-    width: 41.4rem;
-
-    @media (max-width: $tablet) {
-      bottom: -5.6rem;
-      left: -16rem;
-      width: 28rem;
-    }
-
-    @media (max-width: $mobile) {
-      left: -2rem;
-      width: 22rem;
-    }
-  }
-
-  &--right {
-    top: 25.6rem;
-    left: calc(100% - 44.2rem);
-    width: 104.6rem;
-
-    @media (max-width: $tablet) {
-      top: auto;
-      bottom: -34rem;
-      left: calc(100% - 17rem);
-      width: 60rem;
-    }
-
-    @media (max-width: $mobile) {
-      bottom: -22rem;
-      left: calc(100% - 10rem);
-      width: 40rem;
-    }
-  }
 }
 
 .hero__content {

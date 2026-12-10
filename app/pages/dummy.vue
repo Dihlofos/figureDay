@@ -2,17 +2,16 @@
 import { computed } from 'vue'
 import { useLocaleData } from '~/composables/useLocale'
 
+definePageMeta({ layout: 'dummy' })
+
 const localeData = useLocaleData()
 const pageData = computed(() => localeData.value.pages.index)
-const dummyData = computed(() => pageData.value.dummy)
-
-useHead({
-  title: computed(() => dummyData.value.title),
+const dummyData = computed(() => {
+  const { title, date, venue, admission, logos } = pageData.value.hero
+  return { title, date, venue, admission, logos, ...pageData.value.dummy }
 })
 </script>
 
 <template>
-  <main>
-    <Dummy v-bind="dummyData" />
-  </main>
+  <Dummy v-bind="dummyData" />
 </template>

@@ -1,17 +1,5 @@
 export default {
   dummy: {
-    title: 'Мастер-классы от известных фигуристов',
-    date: '5 декабря 2026 — 28 февраля 2027',
-    logos: [
-      { src: '/images/logos/major.svg', alt: 'Проект Мэра Москвы', href: 'https://www.mos.ru/', width: 90, height: 44 },
-      { src: '/images/logos/winter.svg', alt: 'Зима в Москве', href: 'https://zima.mos.ru/', width: 111, height: 44 },
-      { src: '/images/logos/dep.svg', alt: 'Департамент спорта города Москвы', href: 'https://www.mos.ru/moskomsport/', width: 128, height: 44 },
-      { src: '/images/logos/mossport.svg', alt: 'Московский спорт', href: 'https://sport.mos.ru/', width: 146, height: 44 },
-    ],
-    entry: {
-      label: 'Вход бесплатный',
-      address: ['Лужники,', 'Южный спортивный центр'],
-    },
     description: 'Скоро на сайте появится больше информации, расписание и подробности по всем активностям. Следите за обновлениями — будет интересно!',
     portal: {
       lead: 'С другими событиями вы можете ознакомиться на портале',

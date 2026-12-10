@@ -52,7 +52,7 @@ const props = defineProps({
     display: block;
     width: auto;
     max-width: 100%;
-    height: auto;
+    height: var(--logos-image-height, auto);
     object-fit: contain;
 
     .logos--compact & {
