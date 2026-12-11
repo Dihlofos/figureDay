@@ -1,4 +1,4 @@
-<!-- <script setup>
+<script setup>
 import { computed } from 'vue'
 import ConcertSection from '~/components/sections/ConcertSection.vue'
 import PreviousWinterSection from '~/components/sections/PreviousWinterSection.vue'
@@ -33,22 +33,5 @@ useHead({
     <OrganizersSection v-bind="organizersData" />
     <FaqSection v-bind="faqData" />
   </main>
-</template> -->
-
-<script setup>
-import { computed } from 'vue'
-import { useLocaleData } from '~/composables/useLocale'
-
-definePageMeta({ layout: 'dummy' })
-
-const localeData = useLocaleData()
-const pageData = computed(() => localeData.value.pages.index)
-const dummyData = computed(() => {
-  const { title, date, venue, admission, logos } = pageData.value.hero
-  return { title, date, venue, admission, logos, ...pageData.value.dummy }
-})
-</script>
-
-<template>
-  <Dummy v-bind="dummyData" />
 </template>
+
