@@ -5,7 +5,7 @@ import PreviousWinterSection from '~/components/sections/PreviousWinterSection.v
 import { useLocaleData } from '~/composables/useLocale'
 
 const localeData = useLocaleData()
-const heroData = computed(() => localeData.value.pages.index.hero)
+const heroData = computed(() => localeData.value.pages.index.hero);
 const aboutEventData = computed(() => localeData.value.pages.index.aboutEvent)
 const masterClassesData = computed(() => localeData.value.pages.index.masterClasses)
 const massTrainingData = computed(() => localeData.value.pages.index.massTraining)
