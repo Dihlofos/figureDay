@@ -15,18 +15,26 @@ const props = defineProps({
   <section id="mass-training" class="mass-training" aria-labelledby="mass-training-title">
     <Container wide>
       <div class="mass-training__layout">
-        <Image
-          class="mass-training__decor"
-          src="/images/mass-train/decor.svg"
-          :width="836"
-          :height="836"
-          aria-hidden="true"
-        />
+        <div aria-hidden="true">
+          <Image
+            class="mass-training__decor mass-training__decor--left"
+            src="/images/concert/pattern-left.svg"
+            :width="891"
+            :height="855"
+          />
+          <Image
+            class="mass-training__decor mass-training__decor--right"
+            src="/images/concert/pattern-right.svg"
+            :width="891"
+            :height="855"
+          />
+        </div>
 
         <div class="mass-training__content">
+          <Title id="mass-training-title" class="mass-training__title" white>{{ props.title }}</Title>
+
           <header class="mass-training__header">
             <div class="mass-training__intro">
-              <Title id="mass-training-title">{{ props.title }}</Title>
               <p class="mass-training__time">{{ props.time }}</p>
               <p class="mass-training__description">{{ props.description }}</p>
             </div>
@@ -56,7 +64,7 @@ const props = defineProps({
 
               <div class="mass-training__athlete-details">
                 <h3 class="mass-training__name">{{ athlete.name }}</h3>
-                <p class="mass-training__achievement">{{ athlete.description }}</p>
+                <p v-if="athlete.description" class="mass-training__achievement">{{ athlete.description }}</p>
               </div>
             </article>
           </div>
@@ -71,8 +79,8 @@ const props = defineProps({
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background-color: $blue-50;
-  color: $blue-900;
+  background-color: $red-500;
+  color: $white;
 
   &__layout {
     position: relative;
@@ -81,24 +89,41 @@ const props = defineProps({
   &__decor {
     position: absolute;
     z-index: 0;
-    top: -53.5rem;
-    left: calc(50% + 20.8rem);
-    width: 83.6rem;
     max-width: none;
     height: auto;
     pointer-events: none;
     user-select: none;
 
-    @media (max-width: $tablet) {
-      top: -37rem;
-      left: calc(50% + 12rem);
-      width: 60rem;
+    &--left {
+      top: 36.3rem;
+      right: calc(50% + 68.1rem);
+      width: 93.8rem;
+
+      @media (max-width: $tablet) {
+        right: calc(50% + 16rem);
+        width: 60rem;
+      }
+
+      @media (max-width: $mobile) {
+        right: calc(50% + 8rem);
+        width: 45rem;
+      }
     }
 
-    @media (max-width: $mobile) {
-      top: -28rem;
-      left: calc(50% + 5rem);
-      width: 42rem;
+    &--right {
+      top: -15.7rem;
+      left: calc(50% + 42.8rem);
+      width: 103.5rem;
+
+      @media (max-width: $tablet) {
+        left: calc(50% + 20rem);
+        width: 60rem;
+      }
+
+      @media (max-width: $mobile) {
+        left: calc(50% + 8rem);
+        width: 45rem;
+      }
     }
   }
 
@@ -106,17 +131,25 @@ const props = defineProps({
     position: relative;
     z-index: 1;
     display: grid;
-    gap: 6rem;
-    padding: 9.6rem 0 12rem;
+    gap: 4rem;
+    padding: 9.6rem 0 9.1rem;
 
     @media (max-width: $tablet) {
-      gap: 4rem;
       padding: 7rem 0 8rem;
     }
 
     @media (max-width: $mobile) {
       gap: 3.2rem;
       padding: 5.6rem 0 6.4rem;
+    }
+  }
+
+  &__title.title {
+    max-width: 79.2rem;
+    margin-bottom: 3.6rem;
+
+    @media (max-width: $tablet) {
+      margin-bottom: 0;
     }
   }
 
@@ -145,17 +178,16 @@ const props = defineProps({
   }
 
   &__time {
-    display: inline-flex;
-    min-height: 4.8rem;
-    align-items: center;
     margin: 0;
-    padding-inline: 2rem;
-    border: 0.1rem solid $blue-700;
-    border-radius: 5rem;
-    color: $blue-700;
-    font-size: 1.8rem;
+    color: #FFF4DE;
+    font-family: $jost;
+    font-size: 3.6rem;
     font-weight: 700;
-    line-height: 1.1;
+    line-height: 1;
+
+    @media (max-width: $mobile) {
+      font-size: 2.4rem;
+    }
   }
 
   &__description {
@@ -178,20 +210,19 @@ const props = defineProps({
     padding: 1.6rem 3.8rem;
     border: 0;
     border-radius: 5rem;
-    background-color: $red-500;
-    color: $white;
+    background-color: $white;
+    color: $blue-700;
     font: 700 1.6rem/1.1 $finlandica-text;
     text-decoration: none;
     text-transform: uppercase;
 
     &:focus-visible {
-      outline: 0.2rem solid $blue-700;
+      outline: 0.2rem solid $white;
       outline-offset: 0.3rem;
     }
 
     &:disabled {
       cursor: not-allowed;
-      opacity: 0.7;
     }
   }
 
@@ -240,7 +271,6 @@ const props = defineProps({
 
   &__name {
     margin: 0;
-    color: $blue-700;
     font-size: 2.4rem;
     font-weight: 700;
     line-height: 1.05;

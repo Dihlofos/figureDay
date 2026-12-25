@@ -13,7 +13,6 @@ export default {
     venue: 'Южный спортивный центр',
     admission: 'Бесплатно',
     registrationLinks: [
-      { label: 'Регистрация на мастер-классы', href: '#master-classes' },
       { label: 'Регистрация на массовую тренировку', href: '#mass-training' },
     ],
     portal: {
@@ -78,27 +77,37 @@ export default {
   },
   massTraining: {
     title: 'Массовая тренировка с чемпионами',
-    time: '16:30–17:00',
+    time: '15:30–16:00',
     description: 'Участники делятся на группы до 20 человек, в каждой — свой инструктор. Фигуристы показывают базовые движения, участники повторяют.',
     registration: { label: 'Регистрация', href: null },
     athletes: [
-      { name: 'Алексей Ягудин', description: 'Олимпийский чемпион' },
-      { name: 'Евгения Медведева', description: 'Двукратная чемпионка мира, двукратный серебряный призер Олимпийских игр' },
-      { name: 'Анна Щербакова', description: 'Олимпийская чемпионка' },
-      { name: 'Петр Гуменник', description: 'Один из сильнейших одиночников России, чемпион России' },
+      {
+        name: 'Алексей Ягудин',
+        description: 'Олимпийский чемпион',
+        photo: '/images/mass-train/yagudin.jpg',
+      },
+      {
+        name: 'Евгения Медведева',
+        description: 'Двукратная чемпионка мира, двукратный серебряный призер Олимпийских игр',
+        photo: '/images/mass-train/medvedeva.jpg',
+      },
+      { name: 'Елизавета Туктамышева', photo: '/images/mass-train/tuktamysheva.jpg' },
+      {
+        name: 'Анна Щербакова',
+        description: 'Олимпийская чемпионка',
+        photo: '/images/mass-train/sherbakova.jpg',
+      },
     ],
   },
   schedule: {
     title: 'Программа дня',
-    note: 'участие не подтверждено',
     items: [
-      { time: '13:00–14:00', name: 'Открытие фестиваля' },
-      { time: '14:00–14:30', name: 'Мастер-класс с Рафаэлем Арутюняном', unconfirmed: true },
-      { time: '14:30–15:00', name: 'Мастер-класс с Этери Тутберидзе', unconfirmed: true },
-      { time: '15:00–15:30', name: 'Выступление группы «Моя Мишель»' },
-      { time: '16:30–17:00', name: 'Массовая тренировка на льду' },
-      { time: '17:00–17:30', name: 'Выступление Bearwolf' },
-      { time: '17:30–18:15', name: 'Автограф-сессия с фигуристами массовой тренировки' },
+      { time: '13:00', name: 'Открытие фестиваля' },
+      { time: '14:00', name: 'Выступление Ольги Бузовой' },
+      { time: '14:15', name: 'Флешмоб / Разминка с Ольгой Бузовой' },
+      { time: '15:00', name: 'Выступление группы «Моя Мишель»' },
+      { time: '15:30', name: 'Массовая тренировка на льду' },
+      { time: '16:00', name: 'Выступление Bearwolf' },
     ],
   },
   map: {
@@ -115,8 +124,9 @@ export default {
   concert: {
     title: 'Концерт',
     artists: [
+      { name: 'Ольга Бузова', time: '14:00–14:15', photo: '/images/concert/busova.jpg' },
       { name: 'Группа «Моя Мишель»', time: '15:00–15:30', photo: '/images/concert/mishel.jpg' },
-      { name: 'Bearwolf', time: '17:00–17:30', photo: '/images/concert/bearwolf.jpg' },
+      { name: 'Bearwolf', time: '16:00–16:30', photo: '/images/concert/bearwolf.jpg' },
     ],
   },
   previousWinter: {

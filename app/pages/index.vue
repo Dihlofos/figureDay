@@ -26,7 +26,6 @@ useHead({
     <AboutSection v-bind="aboutEventData" />
     <MapSection v-bind="mapData" />
     <ScheduleSection v-bind="scheduleData" />
-    <MasterClassesSection v-bind="masterClassesData" />
     <MassTrainingSection v-bind="massTrainingData" />
     <ConcertSection v-bind="concertData" />
     <PreviousWinterSection v-bind="previousWinterData" :ui="localeData.common.ui" />

@@ -35,7 +35,7 @@ const props = defineProps({
               <Image
                 class="concert__photo"
                 :src="artist.photo"
-                :width="972"
+                :width="632"
                 :height="600"
               />
               <div class="concert__details">
@@ -82,6 +82,7 @@ const props = defineProps({
     &--left {
       top: 4.2rem;
       right: calc(50% + 28.5rem);
+      clip-path: inset(0 0 32.3% 0);
 
       @media (max-width: $tablet) {
         right: calc(50% + 16rem);
@@ -93,8 +94,8 @@ const props = defineProps({
     }
 
     &--right {
-      bottom: -11.1rem;
-      left: calc(50% + 49.8rem);
+      bottom: -4.1rem;
+      left: calc(50% + 45.7rem);
 
       @media (max-width: $tablet) {
         left: calc(50% + 20rem);
@@ -112,7 +113,7 @@ const props = defineProps({
     display: grid;
     justify-items: center;
     gap: 7.5rem;
-    padding: 9.6rem 0 14rem;
+    padding: 9.6rem 0 11rem;
 
     @media (max-width: $tablet) {
       gap: 4.8rem;
@@ -140,7 +141,7 @@ const props = defineProps({
   &__cards {
     display: grid;
     width: min(100%, 99.6rem);
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 2.4rem;
 
     @media (max-width: $mobile) {
@@ -153,13 +154,13 @@ const props = defineProps({
   &__card {
     display: grid;
     align-content: start;
-    gap: 1.6rem;
+    gap: 1.4rem;
   }
 
   &__photo {
     width: 100%;
     height: auto;
-    aspect-ratio: 486 / 300;
+    aspect-ratio: 316 / 300;
     border-radius: 1.2rem;
     background-color: $white;
     object-fit: cover;
@@ -167,22 +168,9 @@ const props = defineProps({
 
   &__details {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 2rem;
-
-    @media (max-width: $tablet) {
-      flex-wrap: wrap;
-      gap: 1.2rem;
-    }
-  }
-
-  &__card:nth-child(even) .concert__details {
-    padding-inline: 1.6rem;
-
-    @media (max-width: $tablet) {
-      padding-inline: 0;
-    }
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.4rem;
   }
 
   &__artist {
@@ -198,27 +186,15 @@ const props = defineProps({
 
   &__time {
     display: inline-flex;
-    min-width: 15.4rem;
-    min-height: 4.8rem;
-    flex-shrink: 0;
-    align-items: center;
-    justify-content: center;
     margin: 0;
-    padding-inline: 2rem;
+    padding: 1rem 1.6rem;
     border-radius: 5rem;
     background-color: rgba($white, 0.2);
     backdrop-filter: blur(0.7rem);
-    font-size: 1.8rem;
+    font-size: 1.6rem;
     font-weight: 600;
     line-height: 1.1;
     white-space: nowrap;
-
-    @media (max-width: $tablet) {
-      min-width: 0;
-      min-height: 4rem;
-      padding-inline: 1.6rem;
-      font-size: 1.6rem;
-    }
   }
 }
 </style>

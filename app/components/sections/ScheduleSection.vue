@@ -5,7 +5,6 @@ import Title from '~/components/ui/Title.vue'
 const props = defineProps({
   title: { type: String, required: true },
   items: { type: Array, required: true },
-  note: { type: String, required: true },
 })
 </script>
 
@@ -43,20 +42,12 @@ const props = defineProps({
         <div class="schedule__content">
           <Title id="schedule-title" white>{{ props.title }}</Title>
 
-          <div class="schedule__program">
-            <ol class="schedule__list" role="list">
-              <li v-for="item in props.items" :key="item.time" class="schedule__item">
-                <span class="schedule__time">{{ item.time }}</span>
-                <span class="schedule__name" :aria-describedby="item.unconfirmed ? 'schedule-note' : undefined">
-                  {{ item.name }}<span v-if="item.unconfirmed" aria-hidden="true">*</span>
-                </span>
-              </li>
-            </ol>
-
-            <p id="schedule-note" class="schedule__note">
-              <span aria-hidden="true">*</span> {{ props.note }}
-            </p>
-          </div>
+          <ol class="schedule__list" role="list">
+            <li v-for="item in props.items" :key="item.time" class="schedule__item">
+              <span class="schedule__time">{{ item.time }}</span>
+              <span class="schedule__name">{{ item.name }}</span>
+            </li>
+          </ol>
         </div>
       </div>
     </Container>
@@ -67,7 +58,7 @@ const props = defineProps({
 .schedule {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
+  overflow: clip;
   background-color: $blue-700;
   color: $white;
 
@@ -108,7 +99,7 @@ const props = defineProps({
     &--color {
       z-index: 1;
       top: -8.4rem;
-      left: calc(50% + 19.2rem);
+      left: calc(50% + 11.5rem);
       width: 124.4rem;
 
       @media (max-width: $tablet) {
@@ -128,7 +119,7 @@ const props = defineProps({
     &--gold {
       z-index: 2;
       top: 7.6rem;
-      left: calc(50% + 10.4rem);
+      left: calc(50% - 2.3rem);
       width: 89.1rem;
 
       @media (max-width: $tablet) {
@@ -165,13 +156,9 @@ const props = defineProps({
     }
   }
 
-  &__program,
   &__list {
     display: grid;
     gap: 1.6rem;
-  }
-
-  &__list {
     margin: 0;
     padding: 0;
     list-style: none;
@@ -179,13 +166,9 @@ const props = defineProps({
 
   &__item {
     display: grid;
-    grid-template-columns: 14rem minmax(0, 1fr);
+    grid-template-columns: 8rem minmax(0, 1fr);
     align-items: center;
     gap: 1.8rem;
-
-    @media (max-width: $tablet) {
-      grid-template-columns: 12rem minmax(0, 1fr);
-    }
 
     @media (max-width: $mobile) {
       grid-template-columns: 1fr;
@@ -224,16 +207,5 @@ const props = defineProps({
     }
   }
 
-  &__note {
-    margin: 0;
-    font-family: $finlandica-text;
-    font-size: 1.4rem;
-    font-weight: 600;
-    line-height: 1.1;
-
-    span {
-      font-size: 1.8rem;
-    }
-  }
 }
 </style>

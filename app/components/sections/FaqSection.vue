@@ -272,21 +272,24 @@ function isOpen(index) {
 
     &--left {
       right: calc(50% + 21.5rem);
-      bottom: -102.9rem;
+      top: 45.4rem;
       width: 153.9rem;
 
       @media (max-width: $tablet) {
         right: calc(50% + 10rem);
+        top: auto;
+        bottom: -102.9rem;
       }
     }
 
     &--right {
-      top: 3.9rem;
+      top: 4rem;
       left: calc(50% + 49.3rem);
-      width: 21.3rem;
+      width: 28.9rem;
 
       @media (max-width: $tablet) {
         left: calc(50% + 24rem);
+        width: 21.3rem;
       }
 
       @media (max-width: $mobile) {
